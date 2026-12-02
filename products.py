@@ -47,10 +47,13 @@ class Product:
 
     def show(self):
         """Print the product's name, price and stock."""
-        print(f"{self.name}, Price: {self.price:g}, Quantity: {self.quantity}")
+        print(
+            f"{self.name}, Price: {self.price:g}, "
+            f"Quantity: {self.quantity}"
+        )
 
     def buy(self, quantity):
-        """Buy stock and return the total price, or reject an invalid purchase."""
+        """Buy stock and return its price, rejecting invalid purchases."""
         if type(quantity) is not int or quantity <= 0:
             raise ValueError("Purchase quantity must be a positive integer.")
         if not self.active:

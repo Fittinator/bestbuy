@@ -33,7 +33,9 @@ class Store:
             if not product.is_active():
                 raise ValueError(f"{product.name} is inactive.")
             if type(quantity) is not int or quantity <= 0:
-                raise ValueError("Purchase quantity must be a positive integer.")
+                raise ValueError(
+                    "Purchase quantity must be a positive integer."
+                )
             quantities[product] = quantities.get(product, 0) + quantity
 
         for product, quantity in quantities.items():
@@ -41,7 +43,10 @@ class Store:
                 raise ValueError(f"Not enough stock for {product.name}.")
 
         return sum(
-            (product.buy(quantity) for product, quantity in quantities.items()),
+            (
+                product.buy(quantity)
+                for product, quantity in quantities.items()
+            ),
             0.0,
         )
 
