@@ -14,7 +14,11 @@ class Product:
             or price < 0
         ):
             raise ValueError("Price must be a finite, non-negative number.")
-        if type(quantity) is not int or quantity < 0:
+        if (
+            not isinstance(quantity, int)
+            or isinstance(quantity, bool)
+            or quantity < 0
+        ):
             raise ValueError("Quantity must be a non-negative integer.")
         self.name = name
         self.price = float(price)
@@ -27,7 +31,11 @@ class Product:
 
     def set_quantity(self, quantity):
         """Update stock and deactivate a product that runs out."""
-        if type(quantity) is not int or quantity < 0:
+        if (
+            not isinstance(quantity, int)
+            or isinstance(quantity, bool)
+            or quantity < 0
+        ):
             raise ValueError("Quantity must be a non-negative integer.")
         self.quantity = quantity
         if quantity == 0:
@@ -54,7 +62,11 @@ class Product:
 
     def buy(self, quantity):
         """Buy stock and return its price, rejecting invalid purchases."""
-        if type(quantity) is not int or quantity <= 0:
+        if (
+            not isinstance(quantity, int)
+            or isinstance(quantity, bool)
+            or quantity <= 0
+        ):
             raise ValueError("Purchase quantity must be a positive integer.")
         if not self.active:
             raise ValueError("This product is inactive.")

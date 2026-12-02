@@ -32,7 +32,11 @@ class Store:
                 raise ValueError("The product does not belong to this store.")
             if not product.is_active():
                 raise ValueError(f"{product.name} is inactive.")
-            if type(quantity) is not int or quantity <= 0:
+            if (
+                not isinstance(quantity, int)
+                or isinstance(quantity, bool)
+                or quantity <= 0
+            ):
                 raise ValueError(
                     "Purchase quantity must be a positive integer."
                 )
@@ -53,12 +57,10 @@ class Store:
 
 def main():
     """Run the store example from the assignment."""
-    product_list = [
-        products.Product("MacBook Air M2", price=1450, quantity=100),
-        products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
-        products.Product("Google Pixel 7", price=500, quantity=250),
-    ]
-    best_buy = Store(product_list)
+    mac = products.Product("MacBook Air M2", price=1450, quantity=100)
+    bose = products.Product("Bose QuietComfort Earbuds", price=250, quantity=500)
+    pixel = products.Product("Google Pixel 7", price=500, quantity=250)
+    best_buy = Store([mac, bose, pixel])
     available_products = best_buy.get_all_products()
     print(best_buy.get_total_quantity())
     print(best_buy.order([
